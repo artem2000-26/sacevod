@@ -1,4 +1,10 @@
 {
+  "item.pcbuilder.silicon_wafer": "Кремниевая пластина",
+  "item.pcbuilder.pcb": "Текстолит",
+  "item.pcbuilder.capacitor": "Конденсатор",
+  "item.pcbuilder.core_basic": "Ядро процессора (базовое)",
+  "item.pcbuilder.core_advanced": "Ядро процессора (продвинутое)",
+  "item.pcbuilder.ram_chip": "Чип памяти",
   "item.pcbuilder.gpu_budget": "Видеокарта (бюджетная)",
   "item.pcbuilder.gpu": "Видеокарта (средняя)",
   "item.pcbuilder.gpu_high": "Видеокарта (мощная)",

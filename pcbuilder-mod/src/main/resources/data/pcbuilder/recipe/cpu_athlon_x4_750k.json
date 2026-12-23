@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shapeless", "category": "misc",
+  "ingredients": [ "pcbuilder:pcb", "pcbuilder:core_basic", "pcbuilder:capacitor", "pcbuilder:capacitor" ],
+  "result": { "id": "pcbuilder:cpu_athlon_x4_750k", "count": 1 } }

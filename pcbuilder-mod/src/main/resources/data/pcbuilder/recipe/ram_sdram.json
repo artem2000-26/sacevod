@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "C": "pcbuilder:ram_chip", "R": "minecraft:redstone", "P": "pcbuilder:pcb" },
+  "pattern": [ "CRC", "CPC" ], "result": { "id": "pcbuilder:ram_sdram", "count": 1 } }

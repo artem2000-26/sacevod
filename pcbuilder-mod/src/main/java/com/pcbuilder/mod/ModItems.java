@@ -11,6 +11,14 @@ import java.util.List;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PcBuilderMod.MODID);
 
+    // Новые материалы для крафта
+    public static final DeferredItem<Item> SILICON_WAFER = material("silicon_wafer");
+    public static final DeferredItem<Item> PCB = material("pcb");
+    public static final DeferredItem<Item> CAPACITOR = material("capacitor");
+    public static final DeferredItem<Item> CORE_BASIC = material("core_basic");
+    public static final DeferredItem<Item> CORE_ADVANCED = material("core_advanced");
+    public static final DeferredItem<Item> RAM_CHIP = material("ram_chip");
+
     public static final DeferredItem<Item> GPU_BUDGET = part("gpu_budget");
     public static final DeferredItem<Item> GPU = part("gpu");
     public static final DeferredItem<Item> GPU_HIGH = part("gpu_high");
@@ -32,6 +40,10 @@ public class ModItems {
         for (Catalog.Part p : Catalog.PARTS) {
             ALL_PARTS.add(ITEMS.registerItem(p.id(), props -> new PartItem(props, p)));
         }
+    }
+
+    private static DeferredItem<Item> material(String name) {
+        return ITEMS.registerSimpleItem(name);
     }
 
     // Детали не складываются в стопку: в слот сборочного стола кладётся ровно одна штука

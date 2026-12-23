@@ -1,4 +1,10 @@
 {
+  "item.pcbuilder.silicon_wafer": "Silicon Wafer",
+  "item.pcbuilder.pcb": "Circuit Board",
+  "item.pcbuilder.capacitor": "Capacitor",
+  "item.pcbuilder.core_basic": "CPU Core (basic)",
+  "item.pcbuilder.core_advanced": "CPU Core (advanced)",
+  "item.pcbuilder.ram_chip": "Memory Chip",
   "item.pcbuilder.gpu_budget": "Graphics Card (budget)",
   "item.pcbuilder.gpu": "Graphics Card (mid)",
   "item.pcbuilder.gpu_high": "Graphics Card (high-end)",

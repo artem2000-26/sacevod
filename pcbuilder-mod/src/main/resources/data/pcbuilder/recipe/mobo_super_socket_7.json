@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "P": "pcbuilder:pcb", "C": "pcbuilder:capacitor", "S": "minecraft:copper_ingot" },
+  "pattern": [ "PPP", "CSC", "PPP" ], "result": { "id": "pcbuilder:mobo_super_socket_7", "count": 1 } }

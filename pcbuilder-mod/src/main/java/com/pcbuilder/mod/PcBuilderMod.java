@@ -20,6 +20,12 @@ public class PcBuilderMod {
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.SILICON_WAFER);
+            event.accept(ModItems.PCB);
+            event.accept(ModItems.CAPACITOR);
+            event.accept(ModItems.CORE_BASIC);
+            event.accept(ModItems.CORE_ADVANCED);
+            event.accept(ModItems.RAM_CHIP);
             for (var part : ModItems.ALL_PARTS) {
                 event.accept(part);
             }

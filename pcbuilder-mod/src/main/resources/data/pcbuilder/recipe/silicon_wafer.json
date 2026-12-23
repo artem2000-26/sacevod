@@ -1,0 +1,2 @@
+{ "type": "minecraft:smelting", "category": "misc", "cookingtime": 200, "experience": 0.1,
+  "ingredient": "minecraft:quartz", "result": { "id": "pcbuilder:silicon_wafer", "count": 1 } }
