@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "D": "minecraft:diamond", "G": "minecraft:gold_ingot" },
+  "pattern": [ "DDD", "GGG", "DDD" ], "result": { "id": "pcbuilder:psu_ultra", "count": 1 } }

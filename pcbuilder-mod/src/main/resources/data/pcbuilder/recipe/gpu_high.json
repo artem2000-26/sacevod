@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "E": "minecraft:emerald", "I": "minecraft:iron_ingot" },
+  "pattern": [ "EEE", "IEI", "EEE" ], "result": { "id": "pcbuilder:gpu_high", "count": 1 } }

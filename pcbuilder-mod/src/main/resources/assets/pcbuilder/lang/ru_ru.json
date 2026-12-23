@@ -1,11 +1,20 @@
 {
-  "item.pcbuilder.cpu": "Процессор",
-  "item.pcbuilder.gpu": "Видеокарта",
-  "item.pcbuilder.ram": "Оперативная память (планка)",
+  "item.pcbuilder.cpu_budget": "Процессор (бюджетный)",
+  "item.pcbuilder.cpu": "Процессор (средний)",
+  "item.pcbuilder.cpu_high": "Процессор (мощный)",
+  "item.pcbuilder.gpu_budget": "Видеокарта (бюджетная)",
+  "item.pcbuilder.gpu": "Видеокарта (средняя)",
+  "item.pcbuilder.gpu_high": "Видеокарта (мощная)",
   "item.pcbuilder.motherboard": "Материнская плата",
+  "item.pcbuilder.ram": "Оперативная память (планка)",
+  "item.pcbuilder.psu_budget": "Блок питания 300 Вт",
   "item.pcbuilder.psu": "Блок питания 400 Вт",
   "item.pcbuilder.psu_strong": "Блок питания 650 Вт",
+  "item.pcbuilder.psu_ultra": "Блок питания 850 Вт",
   "item.pcbuilder.pc_case": "Корпус ПК",
+  "item.pcbuilder.cooler": "Кулер процессора",
+  "item.pcbuilder.ssd": "SSD-накопитель",
+  "item.pcbuilder.hdd": "HDD-накопитель",
   "item.pcbuilder.pc": "Собранный ПК",
   "block.pcbuilder.workbench": "Сборочный стол",
   "gui.pcbuilder.workbench": "Сборка ПК",
@@ -16,5 +25,6 @@
   "gui.pcbuilder.status.ok": "Стабильно",
   "gui.pcbuilder.status.edge": "Предел БП",
   "gui.pcbuilder.status.unstable": "Нестабильно",
-  "gui.pcbuilder.status.missing": "Нет деталей"
+  "gui.pcbuilder.status.missing": "Нет деталей",
+  "gui.pcbuilder.status.cooler": "Нужен кулер"
 }

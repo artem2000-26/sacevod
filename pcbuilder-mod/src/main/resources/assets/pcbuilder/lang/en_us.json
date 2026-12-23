@@ -1,11 +1,20 @@
 {
-  "item.pcbuilder.cpu": "CPU",
-  "item.pcbuilder.gpu": "Graphics Card",
-  "item.pcbuilder.ram": "RAM Stick",
+  "item.pcbuilder.cpu_budget": "CPU (budget)",
+  "item.pcbuilder.cpu": "CPU (mid)",
+  "item.pcbuilder.cpu_high": "CPU (high-end)",
+  "item.pcbuilder.gpu_budget": "Graphics Card (budget)",
+  "item.pcbuilder.gpu": "Graphics Card (mid)",
+  "item.pcbuilder.gpu_high": "Graphics Card (high-end)",
   "item.pcbuilder.motherboard": "Motherboard",
+  "item.pcbuilder.ram": "RAM Stick",
+  "item.pcbuilder.psu_budget": "300 W Power Supply",
   "item.pcbuilder.psu": "400 W Power Supply",
   "item.pcbuilder.psu_strong": "650 W Power Supply",
+  "item.pcbuilder.psu_ultra": "850 W Power Supply",
   "item.pcbuilder.pc_case": "PC Case",
+  "item.pcbuilder.cooler": "CPU Cooler",
+  "item.pcbuilder.ssd": "SSD Drive",
+  "item.pcbuilder.hdd": "HDD Drive",
   "item.pcbuilder.pc": "Assembled PC",
   "block.pcbuilder.workbench": "Assembly Workbench",
   "gui.pcbuilder.workbench": "PC Assembly",
@@ -16,5 +25,6 @@
   "gui.pcbuilder.status.ok": "Stable",
   "gui.pcbuilder.status.edge": "PSU limit",
   "gui.pcbuilder.status.unstable": "Unstable",
-  "gui.pcbuilder.status.missing": "Missing parts"
+  "gui.pcbuilder.status.missing": "Missing parts",
+  "gui.pcbuilder.status.cooler": "Cooler needed"
 }

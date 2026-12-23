@@ -10,28 +10,39 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.function.Predicate;
 
 public class WorkbenchMenu extends AbstractContainerMenu {
-    // Слоты деталей: 0-4 одиночные, 5-8 планки ОЗУ (до 4 штук)
-    public static final int CPU = 0, GPU = 1, MOTHERBOARD = 2, PSU = 3, CASE = 4;
-    public static final int RAM_FIRST = 5, RAM_SLOTS = 4;
-    public static final int PART_SLOTS = 5 + RAM_SLOTS;
+    // Слоты: 0 процессор, 1 видеокарта, 2 материнская плата, 3 блок питания,
+    // 4 корпус, 5 кулер, 6 накопитель, 7-10 планки ОЗУ
+    public static final int CPU = 0, GPU = 1, MOTHERBOARD = 2, PSU = 3, CASE = 4, COOLER = 5, STORAGE = 6;
+    public static final int RAM_FIRST = 7, RAM_SLOTS = 4;
+    public static final int PART_SLOTS = RAM_FIRST + RAM_SLOTS;
 
-    // Потребление в ваттах
-    public static final int CPU_W = 95, GPU_W = 220, MB_W = 40, RAM_W = 5;
-    public static final int PSU_BASIC_W = 400, PSU_STRONG_W = 650;
+    // Характеристики по уровням: индекс 0 — самый слабый
+    static final int[] CPU_W = {65, 95, 125};
+    static final int[] CPU_PTS = {12, 20, 30};
+    static final int[] GPU_W = {150, 220, 320};
+    static final int[] GPU_PTS = {15, 30, 50};
+    static final int[] PSU_W = {300, 400, 650, 850};
+    static final int[] STORAGE_W = {5, 8};
+    static final int[] STORAGE_PTS = {10, 4};
+    static final int MB_W = 40, MB_PTS = 5;
+    static final int COOLER_W = 5, COOLER_PTS = 3;
+    static final int RAM_W = 5, RAM_PTS = 8;
 
     /** Итог сборки: считается по содержимому слотов и на сервере, и на клиенте. */
     public record Build(boolean ready, int sticks, int score, int draw, int psuWatts, int status) {
-        public static final int OK = 0, EDGE = 1, UNSTABLE = 2, MISSING = 3;
+        public static final int OK = 0, EDGE = 1, UNSTABLE = 2, MISSING = 3, NEED_COOLER = 4;
 
         public static String keyFor(int status) {
             return switch (status) {
                 case OK -> "gui.pcbuilder.status.ok";
                 case EDGE -> "gui.pcbuilder.status.edge";
                 case UNSTABLE -> "gui.pcbuilder.status.unstable";
+                case NEED_COOLER -> "gui.pcbuilder.status.cooler";
                 default -> "gui.pcbuilder.status.missing";
             };
         }
@@ -51,11 +62,13 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         super(ModMenus.WORKBENCH.get(), id);
         this.parts = parts;
 
-        addSlot(new PartSlot(parts, CPU, 16, 18, s -> s.is(ModItems.CPU.get())));
-        addSlot(new PartSlot(parts, GPU, 38, 18, s -> s.is(ModItems.GPU.get())));
+        addSlot(new PartSlot(parts, CPU, 16, 18, anyOf(cpuItems())));
+        addSlot(new PartSlot(parts, GPU, 38, 18, anyOf(gpuItems())));
         addSlot(new PartSlot(parts, MOTHERBOARD, 60, 18, s -> s.is(ModItems.MOTHERBOARD.get())));
-        addSlot(new PartSlot(parts, PSU, 82, 18, s -> s.is(ModItems.PSU.get()) || s.is(ModItems.PSU_STRONG.get())));
+        addSlot(new PartSlot(parts, PSU, 82, 18, anyOf(psuItems())));
         addSlot(new PartSlot(parts, CASE, 104, 18, s -> s.is(ModItems.PC_CASE.get())));
+        addSlot(new PartSlot(parts, COOLER, 126, 18, s -> s.is(ModItems.COOLER.get())));
+        addSlot(new PartSlot(parts, STORAGE, 104, 40, anyOf(storageItems())));
         for (int i = 0; i < RAM_SLOTS; i++) {
             addSlot(new PartSlot(parts, RAM_FIRST + i, 16 + i * 22, 40, s -> s.is(ModItems.RAM.get())));
         }
@@ -70,35 +83,74 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         }
     }
 
+    private static DeferredItem<?>[] cpuItems() {
+        return new DeferredItem<?>[] {ModItems.CPU_BUDGET, ModItems.CPU, ModItems.CPU_HIGH};
+    }
+
+    private static DeferredItem<?>[] gpuItems() {
+        return new DeferredItem<?>[] {ModItems.GPU_BUDGET, ModItems.GPU, ModItems.GPU_HIGH};
+    }
+
+    private static DeferredItem<?>[] psuItems() {
+        return new DeferredItem<?>[] {ModItems.PSU_BUDGET, ModItems.PSU, ModItems.PSU_STRONG, ModItems.PSU_ULTRA};
+    }
+
+    private static DeferredItem<?>[] storageItems() {
+        return new DeferredItem<?>[] {ModItems.SSD, ModItems.HDD};
+    }
+
+    private static int tierOf(ItemStack stack, DeferredItem<?>[] tiers) {
+        for (int i = 0; i < tiers.length; i++) {
+            if (stack.is(tiers[i].get())) return i;
+        }
+        return -1;
+    }
+
+    private static Predicate<ItemStack> anyOf(DeferredItem<?>[] items) {
+        return stack -> tierOf(stack, items) >= 0;
+    }
+
     private boolean has(int index) {
         return !parts.getItem(index).isEmpty();
     }
 
-    /** Считает сборку: мощность (очки) и питание. */
+    /** Считает сборку: мощность (очки), потребление и питание. */
     public Build evaluate() {
+        int cpuT = tierOf(parts.getItem(CPU), cpuItems());
+        int gpuT = tierOf(parts.getItem(GPU), gpuItems());
+        int psuT = tierOf(parts.getItem(PSU), psuItems());
+        int storageT = tierOf(parts.getItem(STORAGE), storageItems());
+        boolean hasMb = has(MOTHERBOARD);
+        boolean hasCase = has(CASE);
+        boolean hasCooler = has(COOLER);
+
         int sticks = 0;
         for (int i = RAM_FIRST; i < PART_SLOTS; i++) {
             if (has(i)) sticks++;
         }
-        boolean ready = has(CPU) && has(GPU) && has(MOTHERBOARD) && has(PSU) && has(CASE) && sticks > 0;
 
-        int draw = (has(CPU) ? CPU_W : 0) + (has(GPU) ? GPU_W : 0)
-                + (has(MOTHERBOARD) ? MB_W : 0) + sticks * RAM_W;
-
-        int psuWatts = 0;
-        if (has(PSU)) {
-            psuWatts = parts.getItem(PSU).is(ModItems.PSU_STRONG.get()) ? PSU_STRONG_W : PSU_BASIC_W;
-        }
-
-        if (!ready) {
-            return new Build(false, sticks, 0, draw, psuWatts, Build.MISSING);
-        }
-
-        // Очки за детали: процессор 20, видеокарта 30, материнская плата 5, каждая планка ОЗУ 8
-        int points = (has(CPU) ? 20 : 0) + (has(GPU) ? 30 : 0) + (has(MOTHERBOARD) ? 5 : 0) + sticks * 8;
-        // Две и больше планки работают в двухканальном режиме: +20%
+        int draw = 0;
+        int points = 0;
+        if (cpuT >= 0) { draw += CPU_W[cpuT]; points += CPU_PTS[cpuT]; }
+        if (gpuT >= 0) { draw += GPU_W[gpuT]; points += GPU_PTS[gpuT]; }
+        if (hasMb) { draw += MB_W; points += MB_PTS; }
+        if (storageT >= 0) { draw += STORAGE_W[storageT]; points += STORAGE_PTS[storageT]; }
+        if (hasCooler) { draw += COOLER_W; points += COOLER_PTS; }
+        draw += sticks * RAM_W;
+        points += sticks * RAM_PTS;
+        // Две и больше планки ОЗУ работают в двухканальном режиме: +20%
         if (sticks >= 2) {
             points = points * 12 / 10;
+        }
+
+        int psuWatts = psuT >= 0 ? PSU_W[psuT] : 0;
+        boolean partsOk = cpuT >= 0 && gpuT >= 0 && hasMb && psuT >= 0 && hasCase && storageT >= 0 && sticks > 0;
+        if (!partsOk) {
+            return new Build(false, sticks, 0, draw, psuWatts, Build.MISSING);
+        }
+        // Мощный процессор (индекс 2) без кулера перегревается
+        if (cpuT == 2 && !hasCooler) {
+            return new Build(false, sticks, 0, draw, psuWatts, Build.NEED_COOLER);
         }
 
         int status = Build.OK;
