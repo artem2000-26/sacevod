@@ -1,0 +1,20 @@
+{
+  "item.pcbuilder.cpu": "Процессор",
+  "item.pcbuilder.gpu": "Видеокарта",
+  "item.pcbuilder.ram": "Оперативная память (планка)",
+  "item.pcbuilder.motherboard": "Материнская плата",
+  "item.pcbuilder.psu": "Блок питания 400 Вт",
+  "item.pcbuilder.psu_strong": "Блок питания 650 Вт",
+  "item.pcbuilder.pc_case": "Корпус ПК",
+  "item.pcbuilder.pc": "Собранный ПК",
+  "block.pcbuilder.workbench": "Сборочный стол",
+  "gui.pcbuilder.workbench": "Сборка ПК",
+  "gui.pcbuilder.assemble": "Собрать ПК",
+  "gui.pcbuilder.ram_count": "ОЗУ: %s / 4",
+  "gui.pcbuilder.perf": "Мощность: %s",
+  "gui.pcbuilder.power": "Питание: %s / %s Вт",
+  "gui.pcbuilder.status.ok": "Стабильно",
+  "gui.pcbuilder.status.edge": "Предел БП",
+  "gui.pcbuilder.status.unstable": "Нестабильно",
+  "gui.pcbuilder.status.missing": "Нет деталей"
+}

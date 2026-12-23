@@ -1,0 +1,20 @@
+{
+  "item.pcbuilder.cpu": "CPU",
+  "item.pcbuilder.gpu": "Graphics Card",
+  "item.pcbuilder.ram": "RAM Stick",
+  "item.pcbuilder.motherboard": "Motherboard",
+  "item.pcbuilder.psu": "400 W Power Supply",
+  "item.pcbuilder.psu_strong": "650 W Power Supply",
+  "item.pcbuilder.pc_case": "PC Case",
+  "item.pcbuilder.pc": "Assembled PC",
+  "block.pcbuilder.workbench": "Assembly Workbench",
+  "gui.pcbuilder.workbench": "PC Assembly",
+  "gui.pcbuilder.assemble": "Assemble PC",
+  "gui.pcbuilder.ram_count": "RAM: %s / 4",
+  "gui.pcbuilder.perf": "Performance: %s",
+  "gui.pcbuilder.power": "Power: %s / %s W",
+  "gui.pcbuilder.status.ok": "Stable",
+  "gui.pcbuilder.status.edge": "PSU limit",
+  "gui.pcbuilder.status.unstable": "Unstable",
+  "gui.pcbuilder.status.missing": "Missing parts"
+}

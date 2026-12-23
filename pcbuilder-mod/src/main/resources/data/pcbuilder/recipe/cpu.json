@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "R": "minecraft:redstone", "G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot" },
+  "pattern": [ "RGR", "GIG", "RGR" ], "result": { "id": "pcbuilder:cpu", "count": 1 } }

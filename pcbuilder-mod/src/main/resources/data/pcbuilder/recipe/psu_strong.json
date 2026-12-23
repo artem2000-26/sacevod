@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "G": "minecraft:gold_ingot", "R": "minecraft:redstone", "I": "minecraft:iron_ingot" },
+  "pattern": [ "GRG", "IRI", "III" ], "result": { "id": "pcbuilder:psu_strong", "count": 1 } }
