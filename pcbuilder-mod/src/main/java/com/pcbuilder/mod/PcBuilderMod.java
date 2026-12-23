@@ -1,9 +1,11 @@
 package com.pcbuilder.mod;
 
 import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 @Mod(PcBuilderMod.MODID)
@@ -15,6 +17,9 @@ public class PcBuilderMod {
         ModItems.ITEMS.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         modEventBus.addListener(this::addCreative);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            modEventBus.addListener(ClientEvents::registerScreens);
+        }
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {

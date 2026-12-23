@@ -33,14 +33,6 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     }
 
     @Override
-    public void tick() {
-        super.tick();
-        if (assembleButton != null) {
-            assembleButton.active = this.menu.evaluate().ready();
-        }
-    }
-
-    @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         int x = this.leftPos;
         int y = this.topPos;
@@ -51,6 +43,9 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
 
         WorkbenchMenu.Build b = this.menu.evaluate();
+        if (assembleButton != null) {
+            assembleButton.active = b.ready();
+        }
         Font font = this.font;
         graphics.drawString(font, Component.translatable("gui.pcbuilder.ram_count", b.sticks()).getString(), x + 8, y + 60, 0xFFFFFF);
         graphics.drawString(font, Component.translatable("gui.pcbuilder.perf", b.score()).getString(), x + 8, y + 69, 0xFFFFFF);

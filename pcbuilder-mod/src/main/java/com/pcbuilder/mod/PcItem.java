@@ -20,7 +20,7 @@ public class PcItem extends Item {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return;
         CompoundTag tag = data.copyTag();
-        tooltip.add(Component.translatable("gui.pcbuilder.perf", tag.getInt("score")));
-        tooltip.add(Component.translatable(WorkbenchMenu.Build.keyFor(tag.getInt("status"))));
+        tooltip.add(Component.translatable("gui.pcbuilder.perf", tag.getIntOr("score", 0)));
+        tooltip.add(Component.translatable(WorkbenchMenu.Build.keyFor(tag.getIntOr("status", 0))));
     }
 }
