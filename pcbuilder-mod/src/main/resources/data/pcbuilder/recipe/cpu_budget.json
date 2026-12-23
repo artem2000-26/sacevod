@@ -1,3 +1,0 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "I": "minecraft:iron_ingot", "R": "minecraft:redstone" },
-  "pattern": [ "IRI", "RIR", "IRI" ], "result": { "id": "pcbuilder:cpu_budget", "count": 1 } }

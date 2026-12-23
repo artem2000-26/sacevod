@@ -1,12 +1,7 @@
 {
-  "item.pcbuilder.cpu_budget": "Процессор (бюджетный)",
-  "item.pcbuilder.cpu": "Процессор (средний)",
-  "item.pcbuilder.cpu_high": "Процессор (мощный)",
   "item.pcbuilder.gpu_budget": "Видеокарта (бюджетная)",
   "item.pcbuilder.gpu": "Видеокарта (средняя)",
   "item.pcbuilder.gpu_high": "Видеокарта (мощная)",
-  "item.pcbuilder.motherboard": "Материнская плата",
-  "item.pcbuilder.ram": "Оперативная память (планка)",
   "item.pcbuilder.psu_budget": "Блок питания 300 Вт",
   "item.pcbuilder.psu": "Блок питания 400 Вт",
   "item.pcbuilder.psu_strong": "Блок питания 650 Вт",
@@ -26,5 +21,6 @@
   "gui.pcbuilder.status.edge": "Предел БП",
   "gui.pcbuilder.status.unstable": "Нестабильно",
   "gui.pcbuilder.status.missing": "Нет деталей",
-  "gui.pcbuilder.status.cooler": "Нужен кулер"
+  "gui.pcbuilder.status.cooler": "Нужен кулер",
+  "gui.pcbuilder.status.incompat": "Не совместимо"
 }

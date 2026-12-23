@@ -1,12 +1,7 @@
 {
-  "item.pcbuilder.cpu_budget": "CPU (budget)",
-  "item.pcbuilder.cpu": "CPU (mid)",
-  "item.pcbuilder.cpu_high": "CPU (high-end)",
   "item.pcbuilder.gpu_budget": "Graphics Card (budget)",
   "item.pcbuilder.gpu": "Graphics Card (mid)",
   "item.pcbuilder.gpu_high": "Graphics Card (high-end)",
-  "item.pcbuilder.motherboard": "Motherboard",
-  "item.pcbuilder.ram": "RAM Stick",
   "item.pcbuilder.psu_budget": "300 W Power Supply",
   "item.pcbuilder.psu": "400 W Power Supply",
   "item.pcbuilder.psu_strong": "650 W Power Supply",
@@ -26,5 +21,6 @@
   "gui.pcbuilder.status.edge": "PSU limit",
   "gui.pcbuilder.status.unstable": "Unstable",
   "gui.pcbuilder.status.missing": "Missing parts",
-  "gui.pcbuilder.status.cooler": "Cooler needed"
+  "gui.pcbuilder.status.cooler": "Cooler needed",
+  "gui.pcbuilder.status.incompat": "Incompatible"
 }

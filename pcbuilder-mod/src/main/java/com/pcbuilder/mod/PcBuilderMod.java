@@ -20,14 +20,12 @@ public class PcBuilderMod {
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(ModItems.CPU_BUDGET);
-            event.accept(ModItems.CPU);
-            event.accept(ModItems.CPU_HIGH);
+            for (var part : ModItems.ALL_PARTS) {
+                event.accept(part);
+            }
             event.accept(ModItems.GPU_BUDGET);
             event.accept(ModItems.GPU);
             event.accept(ModItems.GPU_HIGH);
-            event.accept(ModItems.RAM);
-            event.accept(ModItems.MOTHERBOARD);
             event.accept(ModItems.PSU_BUDGET);
             event.accept(ModItems.PSU);
             event.accept(ModItems.PSU_STRONG);

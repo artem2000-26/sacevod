@@ -1,3 +1,0 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "D": "minecraft:diamond", "G": "minecraft:gold_ingot" },
-  "pattern": [ "DGD", "GDG", "DGD" ], "result": { "id": "pcbuilder:cpu_high", "count": 1 } }
