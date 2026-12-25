@@ -4,6 +4,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 
 @Mod(PcBuilderMod.MODID)
@@ -16,6 +17,7 @@ public class PcBuilderMod {
         ModMenus.MENUS.register(modEventBus);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ClientEvents::registerScreens);
+        NeoForge.EVENT_BUS.addListener(ModTooltips::onTooltip);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
@@ -29,9 +31,6 @@ public class PcBuilderMod {
             for (var part : ModItems.ALL_PARTS) {
                 event.accept(part);
             }
-            event.accept(ModItems.GPU_BUDGET);
-            event.accept(ModItems.GPU);
-            event.accept(ModItems.GPU_HIGH);
             event.accept(ModItems.PSU_BUDGET);
             event.accept(ModItems.PSU);
             event.accept(ModItems.PSU_STRONG);

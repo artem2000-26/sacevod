@@ -1,3 +1,18 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "P": "pcbuilder:pcb", "C": "pcbuilder:capacitor", "S": "pcbuilder:silicon_wafer" },
-  "pattern": [ "PPP", "CSC", "PPP" ], "result": { "id": "pcbuilder:mobo_a620", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "pcbuilder:pcb",
+    "C": "pcbuilder:capacitor",
+    "S": "pcbuilder:silicon_wafer"
+  },
+  "pattern": [
+    "PPP",
+    "CSC",
+    "PPP"
+  ],
+  "result": {
+    "id": "pcbuilder:mobo_a620",
+    "count": 1
+  }
+}

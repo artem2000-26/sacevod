@@ -1,3 +1,18 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "I": "minecraft:iron_ingot", "S": "pcbuilder:silicon_wafer", "R": "minecraft:redstone" },
-  "pattern": [ "ISI", "SRS", "ISI" ], "result": { "id": "pcbuilder:core_basic", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "pcbuilder:silicon_wafer",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "ISI",
+    "SRS",
+    "ISI"
+  ],
+  "result": {
+    "id": "pcbuilder:core_basic",
+    "count": 1
+  }
+}

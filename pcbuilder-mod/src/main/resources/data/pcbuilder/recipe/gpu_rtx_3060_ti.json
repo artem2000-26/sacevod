@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "pcbuilder:pcb",
+    "pcbuilder:core_basic",
+    "pcbuilder:capacitor",
+    "pcbuilder:capacitor",
+    "pcbuilder:ram_chip"
+  ],
+  "result": {
+    "id": "pcbuilder:gpu_rtx_3060_ti",
+    "count": 1
+  }
+}

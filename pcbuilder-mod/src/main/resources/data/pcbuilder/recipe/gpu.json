@@ -1,3 +1,0 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "D": "minecraft:diamond", "R": "minecraft:redstone", "I": "minecraft:iron_ingot" },
-  "pattern": [ "DDD", "RIR", "DDD" ], "result": { "id": "pcbuilder:gpu", "count": 1 } }

@@ -1,3 +1,17 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "I": "minecraft:iron_ingot", "C": "minecraft:coal" },
-  "pattern": [ "ICI", "ICI", "III" ], "result": { "id": "pcbuilder:psu_budget", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:coal"
+  },
+  "pattern": [
+    "ICI",
+    "ICI",
+    "III"
+  ],
+  "result": {
+    "id": "pcbuilder:psu_budget",
+    "count": 1
+  }
+}

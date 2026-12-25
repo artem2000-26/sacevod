@@ -21,8 +21,6 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     public static final int RAM_FIRST = 7, RAM_SLOTS = 4;
     public static final int PART_SLOTS = RAM_FIRST + RAM_SLOTS;
 
-    static final int[] GPU_W = {150, 220, 320};
-    static final int[] GPU_PTS = {15, 30, 50};
     static final int[] PSU_W = {300, 400, 650, 850};
     static final int[] STORAGE_W = {5, 8};
     static final int[] STORAGE_PTS = {10, 4};
@@ -63,7 +61,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         this.parts = parts;
 
         addSlot(new PartSlot(parts, CPU, 16, 18, kindIs("cpu")));
-        addSlot(new PartSlot(parts, GPU, 38, 18, anyOf(gpuItems())));
+        addSlot(new PartSlot(parts, GPU, 38, 18, kindIs("gpu")));
         addSlot(new PartSlot(parts, MOTHERBOARD, 60, 18, kindIs("mobo")));
         addSlot(new PartSlot(parts, PSU, 82, 18, anyOf(psuItems())));
         addSlot(new PartSlot(parts, CASE, 104, 18, s -> s.is(ModItems.PC_CASE.get())));
@@ -81,10 +79,6 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         for (int col = 0; col < 9; col++) {
             addSlot(new Slot(inv, col, 8 + col * 18, 160));
         }
-    }
-
-    private static DeferredItem<?>[] gpuItems() {
-        return new DeferredItem<?>[] {ModItems.GPU_BUDGET, ModItems.GPU, ModItems.GPU_HIGH};
     }
 
     private static DeferredItem<?>[] psuItems() {
@@ -125,7 +119,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     public Build evaluate() {
         Catalog.Part cpu = partOf(parts.getItem(CPU));
         Catalog.Part mobo = partOf(parts.getItem(MOTHERBOARD));
-        int gpuT = tierOf(parts.getItem(GPU), gpuItems());
+        Catalog.Part gpu = partOf(parts.getItem(GPU));
         int psuT = tierOf(parts.getItem(PSU), psuItems());
         int storageT = tierOf(parts.getItem(STORAGE), storageItems());
         boolean hasCase = has(CASE);
@@ -155,7 +149,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         int points = 0;
         if (cpu != null) { draw += cpu.watts(); points += cpu.watts() / 3; }
         if (mobo != null) { draw += MB_W; points += MB_PTS; }
-        if (gpuT >= 0) { draw += GPU_W[gpuT]; points += GPU_PTS[gpuT]; }
+        if (gpu != null) { draw += gpu.watts(); points += gpu.watts() / 5; }
         if (storageT >= 0) { draw += STORAGE_W[storageT]; points += STORAGE_PTS[storageT]; }
         if (hasCooler) { draw += COOLER_W; points += COOLER_PTS; }
         draw += sticks * RAM_W;
@@ -166,7 +160,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         }
 
         int psuWatts = psuT >= 0 ? PSU_W[psuT] : 0;
-        boolean ready = cpu != null && mobo != null && gpuT >= 0 && psuT >= 0
+        boolean ready = cpu != null && mobo != null && gpu != null && psuT >= 0
                 && hasCase && storageT >= 0 && sticks > 0;
         if (!ready) {
             return new Build(false, sticks, 0, draw, psuWatts, Build.MISSING);

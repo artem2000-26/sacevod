@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pcbuilder:item/gpu_rtx_3070"
+  }
+}

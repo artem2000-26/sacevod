@@ -1,3 +1,14 @@
-{ "type": "minecraft:crafting_shapeless", "category": "misc",
-  "ingredients": [ "pcbuilder:pcb", "pcbuilder:core_advanced", "pcbuilder:capacitor", "pcbuilder:capacitor" ],
-  "result": { "id": "pcbuilder:cpu_ryzen_7_2700x", "count": 1 } }
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "pcbuilder:pcb",
+    "pcbuilder:core_advanced",
+    "pcbuilder:capacitor",
+    "pcbuilder:capacitor"
+  ],
+  "result": {
+    "id": "pcbuilder:cpu_ryzen_7_2700x",
+    "count": 1
+  }
+}

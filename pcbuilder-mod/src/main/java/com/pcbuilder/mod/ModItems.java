@@ -11,7 +11,6 @@ import java.util.List;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PcBuilderMod.MODID);
 
-    // Новые материалы для крафта
     public static final DeferredItem<Item> SILICON_WAFER = material("silicon_wafer");
     public static final DeferredItem<Item> PCB = material("pcb");
     public static final DeferredItem<Item> CAPACITOR = material("capacitor");
@@ -19,9 +18,6 @@ public class ModItems {
     public static final DeferredItem<Item> CORE_ADVANCED = material("core_advanced");
     public static final DeferredItem<Item> RAM_CHIP = material("ram_chip");
 
-    public static final DeferredItem<Item> GPU_BUDGET = part("gpu_budget");
-    public static final DeferredItem<Item> GPU = part("gpu");
-    public static final DeferredItem<Item> GPU_HIGH = part("gpu_high");
     public static final DeferredItem<Item> PSU_BUDGET = part("psu_budget");
     public static final DeferredItem<Item> PSU = part("psu");
     public static final DeferredItem<Item> PSU_STRONG = part("psu_strong");
@@ -33,7 +29,7 @@ public class ModItems {
     public static final DeferredItem<PcItem> PC = ITEMS.registerItem("pc", PcItem::new);
     public static final DeferredItem<BlockItem> WORKBENCH = ITEMS.registerSimpleBlockItem(ModBlocks.WORKBENCH);
 
-    // Процессоры, материнские платы и планки ОЗУ — из catalog.txt
+    // Процессоры, материнские платы, планки ОЗУ и видеокарты — из catalog.txt
     public static final List<DeferredItem<PartItem>> ALL_PARTS = new ArrayList<>();
 
     static {

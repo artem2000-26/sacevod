@@ -13,10 +13,10 @@ import java.util.Locale;
 
 public final class Catalog {
     /**
-     * kind: cpu / mobo / ram
-     * sockets: для процессора — список совместимых чипсетов, для материнской платы — "-"
-     * ram: тип памяти
-     * value: для процессора — максимум ОЗУ в МБ, для планки — объём планки в МБ
+     * kind: cpu / mobo / ram / gpu
+     * sockets: для процессора — совместимые чипсеты, для остальных "-"
+     * ram: тип памяти (для видеокарты — тип видеопамяти)
+     * value: процессор — максимум ОЗУ в МБ, планка — объём в МБ, видеокарта — объём видеопамяти в МБ
      * watts: потребление
      */
     public record Part(String kind, String name, String id, List<String> sockets, String ram, int value, int watts) {}
@@ -30,6 +30,7 @@ public final class Catalog {
             case "cpu" -> "Процессор ";
             case "mobo" -> "Материнская плата ";
             case "ram" -> "ОЗУ ";
+            case "gpu" -> "Видеокарта ";
             default -> "";
         };
     }
@@ -39,12 +40,7 @@ public final class Catalog {
     }
 
     private static String prefix(String kind) {
-        return switch (kind) {
-            case "cpu" -> "cpu_";
-            case "mobo" -> "mobo_";
-            case "ram" -> "ram_";
-            default -> kind + "_";
-        };
+        return kind + "_";
     }
 
     private static List<Part> load() {

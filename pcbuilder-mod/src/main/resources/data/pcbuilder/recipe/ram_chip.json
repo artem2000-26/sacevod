@@ -1,3 +1,13 @@
-{ "type": "minecraft:crafting_shapeless", "category": "misc",
-  "ingredients": [ "pcbuilder:silicon_wafer", "minecraft:redstone", "minecraft:copper_ingot" ],
-  "result": { "id": "pcbuilder:ram_chip", "count": 1 } }
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "pcbuilder:silicon_wafer",
+    "minecraft:redstone",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "pcbuilder:ram_chip",
+    "count": 1
+  }
+}

@@ -1,3 +1,14 @@
-{ "type": "minecraft:crafting_shapeless", "category": "misc",
-  "ingredients": [ "pcbuilder:pcb", "pcbuilder:core_basic", "pcbuilder:capacitor", "pcbuilder:capacitor" ],
-  "result": { "id": "pcbuilder:cpu_athlon_xp_3200", "count": 1 } }
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "pcbuilder:pcb",
+    "pcbuilder:core_basic",
+    "pcbuilder:capacitor",
+    "pcbuilder:capacitor"
+  ],
+  "result": {
+    "id": "pcbuilder:cpu_athlon_xp_3200",
+    "count": 1
+  }
+}

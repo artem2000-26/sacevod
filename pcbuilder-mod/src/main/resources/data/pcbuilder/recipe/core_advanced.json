@@ -1,3 +1,18 @@
-{ "type": "minecraft:crafting_shaped", "category": "misc",
-  "key": { "D": "minecraft:diamond", "S": "pcbuilder:silicon_wafer", "G": "minecraft:gold_ingot" },
-  "pattern": [ "DSD", "SGS", "DSD" ], "result": { "id": "pcbuilder:core_advanced", "count": 1 } }
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "pcbuilder:silicon_wafer",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "DSD",
+    "SGS",
+    "DSD"
+  ],
+  "result": {
+    "id": "pcbuilder:core_advanced",
+    "count": 1
+  }
+}
