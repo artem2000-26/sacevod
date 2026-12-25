@@ -15,6 +15,7 @@ public class PcBuilderMod {
         ModMenus.MENUS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
         modEventBus.addListener(ClientEvents::registerScreens);
+        NeoForge.EVENT_BUS.addListener(ClientEvents::onClientTick);
         NeoForge.EVENT_BUS.addListener(ModTooltips::onTooltip);
     }
 }

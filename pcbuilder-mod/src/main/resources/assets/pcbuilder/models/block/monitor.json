@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "pcbuilder:block/monitor_side",
+    "north": "pcbuilder:block/monitor_front",
+    "south": "pcbuilder:block/monitor_back",
+    "east": "pcbuilder:block/monitor_side",
+    "west": "pcbuilder:block/monitor_side",
+    "up": "pcbuilder:block/monitor_side",
+    "down": "pcbuilder:block/monitor_side"
+  }
+}

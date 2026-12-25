@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pcbuilder:block/monitor" },
+    "facing=south": { "model": "pcbuilder:block/monitor", "y": 180 },
+    "facing=east": { "model": "pcbuilder:block/monitor", "y": 90 },
+    "facing=west": { "model": "pcbuilder:block/monitor", "y": 270 }
+  }
+}

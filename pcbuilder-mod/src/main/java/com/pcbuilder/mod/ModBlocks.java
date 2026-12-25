@@ -13,4 +13,16 @@ public class ModBlocks {
             WorkbenchBlock::new,
             BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()
     );
+
+    public static final DeferredBlock<FacingBlock> MONITOR = BLOCKS.registerBlock(
+            "monitor",
+            FacingBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.METAL)
+    );
+
+    public static final DeferredBlock<FacingBlock> PC_BLOCK = BLOCKS.registerBlock(
+            "pc_block",
+            FacingBlock::new,
+            BlockBehaviour.Properties.of().strength(3.0f).sound(SoundType.METAL)
+    );
 }

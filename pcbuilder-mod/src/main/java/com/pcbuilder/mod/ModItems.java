@@ -26,8 +26,11 @@ public class ModItems {
     public static final DeferredItem<Item> COOLER = part("cooler");
     public static final DeferredItem<Item> SSD = part("ssd");
     public static final DeferredItem<Item> HDD = part("hdd");
+
     public static final DeferredItem<PcItem> PC = ITEMS.registerItem("pc", PcItem::new);
     public static final DeferredItem<BlockItem> WORKBENCH = ITEMS.registerSimpleBlockItem(ModBlocks.WORKBENCH);
+    public static final DeferredItem<BlockItem> MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.MONITOR);
+    public static final DeferredItem<DmiCableItem> DMI_CABLE = ITEMS.registerItem("dmi_cable", DmiCableItem::new);
 
     // Процессоры, материнские платы, планки ОЗУ и видеокарты — из catalog.txt
     public static final List<DeferredItem<PartItem>> ALL_PARTS = new ArrayList<>();

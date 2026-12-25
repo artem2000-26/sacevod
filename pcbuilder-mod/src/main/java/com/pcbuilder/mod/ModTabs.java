@@ -20,6 +20,8 @@ public class ModTabs {
             (params, out) -> {
                 out.accept(ModItems.WORKBENCH.get());
                 out.accept(ModItems.PC.get());
+                out.accept(ModItems.MONITOR.get());
+                out.accept(ModItems.DMI_CABLE.get());
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MATERIALS = tab("materials",
