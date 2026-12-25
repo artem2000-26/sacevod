@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class DmiCableItem extends Item {
     private static final String MONITOR = "monitor";
-    private static final String PC = "pc";
 
     public DmiCableItem(Item.Properties properties) {
         super(properties.stacksTo(1));
@@ -37,28 +36,35 @@ public class DmiCableItem extends Item {
         boolean isPc = state.is(ModBlocks.PC_BLOCK.get());
         if (!isMonitor && !isPc) return InteractionResult.PASS;
 
-        // Кабель вставляется только в заднюю сторону
         Direction back = state.getValue(HorizontalDirectionalBlock.FACING).getOpposite();
         if (context.getClickedFace() != back) {
             say(player, "Вставьте кабель в заднюю часть");
             return InteractionResult.SUCCESS;
         }
 
-        CompoundTag tag = read(stack);
         if (isMonitor) {
-            tag = new CompoundTag();
+            CompoundTag tag = new CompoundTag();
             tag.putLong(MONITOR, pos.asLong());
             write(stack, tag);
-            say(player, "Кабель вставлен в монитор. Теперь второй конец в заднюю часть системного блока");
-        } else {
-            if (!tag.contains(MONITOR)) {
-                say(player, "Сначала вставьте кабель в заднюю часть монитора");
-                return InteractionResult.SUCCESS;
-            }
-            tag.putLong(PC, pos.asLong());
-            write(stack, tag);
-            say(player, "Монитор подключён к системному блоку");
+            say(player, "Кабель вставлен в монитор. Теперь второй конец в заднюю часть ПК");
+            return InteractionResult.SUCCESS;
         }
+
+        CompoundTag tag = read(stack);
+        if (!tag.contains(MONITOR)) {
+            say(player, "Сначала вставьте кабель в заднюю часть монитора");
+            return InteractionResult.SUCCESS;
+        }
+        BlockPos monitorPos = BlockPos.of(tag.getLongOr(MONITOR, 0L));
+        write(stack, new CompoundTag());
+
+        DeviceBlockEntity monitor = DeviceBlockEntity.at(level, monitorPos);
+        if (monitor == null || !level.getBlockState(monitorPos).is(ModBlocks.MONITOR.get())) {
+            say(player, "Монитор пропал, начните заново");
+            return InteractionResult.SUCCESS;
+        }
+        monitor.setDmi(pos.asLong());
+        say(player, "Монитор подключён к ПК");
         return InteractionResult.SUCCESS;
     }
 

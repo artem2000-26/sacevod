@@ -40,5 +40,6 @@
   "gui.pcbuilder.status.unstable": "Нестабильно",
   "gui.pcbuilder.status.missing": "Нет деталей",
   "gui.pcbuilder.status.cooler": "Нужен кулер",
-  "gui.pcbuilder.status.incompat": "Не совместимо"
+  "gui.pcbuilder.status.incompat": "Не совместимо",
+  "gui.pcbuilder.browser": "Браузер"
 }

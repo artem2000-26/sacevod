@@ -14,15 +14,15 @@ public class ModBlocks {
             BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).requiresCorrectToolForDrops()
     );
 
-    public static final DeferredBlock<FacingBlock> MONITOR = BLOCKS.registerBlock(
+    public static final DeferredBlock<MonitorBlock> MONITOR = BLOCKS.registerBlock(
             "monitor",
-            FacingBlock::new,
+            MonitorBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.METAL)
     );
 
-    public static final DeferredBlock<FacingBlock> PC_BLOCK = BLOCKS.registerBlock(
+    public static final DeferredBlock<PcBlock> PC_BLOCK = BLOCKS.registerBlock(
             "pc_block",
-            FacingBlock::new,
+            PcBlock::new,
             BlockBehaviour.Properties.of().strength(3.0f).sound(SoundType.METAL)
     );
 
@@ -32,9 +32,9 @@ public class ModBlocks {
             BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.METAL)
     );
 
-    public static final DeferredBlock<FacingBlock> NETWORK_PANEL = BLOCKS.registerBlock(
+    public static final DeferredBlock<NetworkPanelBlock> NETWORK_PANEL = BLOCKS.registerBlock(
             "network_panel",
-            FacingBlock::new,
+            NetworkPanelBlock::new,
             BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL)
     );
 }

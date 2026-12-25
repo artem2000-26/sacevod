@@ -11,6 +11,7 @@ public class PcBuilderMod {
 
     public PcBuilderMod(IEventBus modEventBus, ModContainer modContainer) {
         ModBlocks.BLOCKS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);

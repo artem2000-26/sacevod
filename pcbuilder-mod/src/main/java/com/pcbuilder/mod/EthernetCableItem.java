@@ -74,6 +74,19 @@ public class EthernetCableItem extends Item {
             say(player, "Кабель не дотягивается: его хватает на " + reach + " блоков");
             return InteractionResult.SUCCESS;
         }
+
+        DeviceBlockEntity a = DeviceBlockEntity.at(level, first);
+        DeviceBlockEntity b = DeviceBlockEntity.at(level, pos);
+        if (a == null || b == null) {
+            say(player, "Устройство не готово, попробуйте ещё раз");
+            return InteractionResult.SUCCESS;
+        }
+        if (!a.canLink(pos.asLong()) || !b.canLink(first.asLong())) {
+            say(player, "У устройства нет свободных портов");
+            return InteractionResult.SUCCESS;
+        }
+        a.addLink(pos.asLong());
+        b.addLink(first.asLong());
         say(player, "Сеть подключена");
         return InteractionResult.SUCCESS;
     }

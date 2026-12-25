@@ -16,6 +16,7 @@ public class ClientEvents {
 
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.WORKBENCH.get(), WorkbenchScreen::new);
+        event.register(ModMenus.BROWSER.get(), BrowserScreen::new);
     }
 
     // Пока игрок держит кабель, мигают точки на задних сторонах подходящих устройств

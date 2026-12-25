@@ -11,4 +11,7 @@ public class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<WorkbenchMenu>> WORKBENCH =
             MENUS.register("workbench", () -> new MenuType<>(WorkbenchMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<BrowserMenu>> BROWSER =
+            MENUS.register("browser", () -> new MenuType<>(BrowserMenu::fromNetwork, FeatureFlags.DEFAULT_FLAGS));
 }
