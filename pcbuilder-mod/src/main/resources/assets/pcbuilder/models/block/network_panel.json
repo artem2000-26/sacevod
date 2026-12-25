@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "pcbuilder:block/network_panel_side",
+    "north": "pcbuilder:block/network_panel_front",
+    "south": "pcbuilder:block/network_panel_back",
+    "east": "pcbuilder:block/network_panel_side",
+    "west": "pcbuilder:block/network_panel_side",
+    "up": "pcbuilder:block/network_panel_side",
+    "down": "pcbuilder:block/network_panel_side"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pcbuilder:block/router" },
+    "facing=south": { "model": "pcbuilder:block/router", "y": 180 },
+    "facing=east": { "model": "pcbuilder:block/router", "y": 90 },
+    "facing=west": { "model": "pcbuilder:block/router", "y": 270 }
+  }
+}

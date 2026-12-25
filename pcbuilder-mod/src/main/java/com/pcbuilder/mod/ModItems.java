@@ -30,7 +30,12 @@ public class ModItems {
     public static final DeferredItem<PcItem> PC = ITEMS.registerItem("pc", PcItem::new);
     public static final DeferredItem<BlockItem> WORKBENCH = ITEMS.registerSimpleBlockItem(ModBlocks.WORKBENCH);
     public static final DeferredItem<BlockItem> MONITOR = ITEMS.registerSimpleBlockItem(ModBlocks.MONITOR);
+    public static final DeferredItem<BlockItem> ROUTER = ITEMS.registerSimpleBlockItem(ModBlocks.ROUTER);
+    public static final DeferredItem<BlockItem> NETWORK_PANEL = ITEMS.registerSimpleBlockItem(ModBlocks.NETWORK_PANEL);
     public static final DeferredItem<DmiCableItem> DMI_CABLE = ITEMS.registerItem("dmi_cable", DmiCableItem::new);
+    public static final DeferredItem<EthernetCableItem> ETHERNET_10 = ITEMS.registerItem("ethernet_10", p -> new EthernetCableItem(p, 2));
+    public static final DeferredItem<EthernetCableItem> ETHERNET_20 = ITEMS.registerItem("ethernet_20", p -> new EthernetCableItem(p, 4));
+    public static final DeferredItem<EthernetCableItem> ETHERNET_50 = ITEMS.registerItem("ethernet_50", p -> new EthernetCableItem(p, 8));
 
     // Процессоры, материнские платы, планки ОЗУ и видеокарты — из catalog.txt
     public static final List<DeferredItem<PartItem>> ALL_PARTS = new ArrayList<>();

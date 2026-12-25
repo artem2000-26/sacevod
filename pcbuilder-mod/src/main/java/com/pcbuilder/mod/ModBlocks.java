@@ -25,4 +25,16 @@ public class ModBlocks {
             FacingBlock::new,
             BlockBehaviour.Properties.of().strength(3.0f).sound(SoundType.METAL)
     );
+
+    public static final DeferredBlock<FacingBlock> ROUTER = BLOCKS.registerBlock(
+            "router",
+            FacingBlock::new,
+            BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.METAL)
+    );
+
+    public static final DeferredBlock<FacingBlock> NETWORK_PANEL = BLOCKS.registerBlock(
+            "network_panel",
+            FacingBlock::new,
+            BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL)
+    );
 }

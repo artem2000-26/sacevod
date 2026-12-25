@@ -1,0 +1,3 @@
+{ "type": "minecraft:crafting_shaped", "category": "misc",
+  "key": { "I": "minecraft:iron_ingot", "R": "minecraft:redstone" },
+  "pattern": [ "III", "RRR", "III" ], "result": { "id": "pcbuilder:network_panel", "count": 1 } }

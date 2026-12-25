@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "pcbuilder:block/network_panel" },
+    "facing=south": { "model": "pcbuilder:block/network_panel", "y": 180 },
+    "facing=east": { "model": "pcbuilder:block/network_panel", "y": 90 },
+    "facing=west": { "model": "pcbuilder:block/network_panel", "y": 270 }
+  }
+}

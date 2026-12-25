@@ -21,6 +21,8 @@ public class ModTabs {
                 out.accept(ModItems.WORKBENCH.get());
                 out.accept(ModItems.PC.get());
                 out.accept(ModItems.MONITOR.get());
+                out.accept(ModItems.ROUTER.get());
+                out.accept(ModItems.NETWORK_PANEL.get());
                 out.accept(ModItems.DMI_CABLE.get());
             });
 
@@ -67,6 +69,9 @@ public class ModTabs {
                 out.accept(ModItems.COOLER.get());
                 out.accept(ModItems.SSD.get());
                 out.accept(ModItems.HDD.get());
+                out.accept(ModItems.ETHERNET_10.get());
+                out.accept(ModItems.ETHERNET_20.get());
+                out.accept(ModItems.ETHERNET_50.get());
             });
 
     private ModTabs() {}
