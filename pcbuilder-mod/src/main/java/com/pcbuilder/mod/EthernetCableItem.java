@@ -55,7 +55,7 @@ public class EthernetCableItem extends Item {
             return InteractionResult.SUCCESS;
         }
 
-        BlockPos first = BlockPos.of(tag.getLong(FIRST));
+        BlockPos first = BlockPos.of(tag.getLongOr(FIRST, 0L));
         write(stack, new CompoundTag());
 
         if (first.equals(pos)) {
@@ -72,7 +72,6 @@ public class EthernetCableItem extends Item {
         double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (distance > reach) {
             say(player, "Кабель не дотягивается: его хватает на " + reach + " блоков");
-            // Кабель остаётся у игрока, просто начинаем заново
             return InteractionResult.SUCCESS;
         }
         say(player, "Сеть подключена");
